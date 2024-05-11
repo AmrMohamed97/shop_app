@@ -7,41 +7,41 @@ import 'package:project_flutter/features/layout/presentation/manager/cubit.dart'
 import 'package:project_flutter/features/layout/presentation/pages/shop_layout.dart';
 import 'package:project_flutter/features/login/shop_login_screen.dart';
 import 'package:project_flutter/features/on_boarding/presentation/pages/on_boarding.dart';
-// amr
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = MyObserver();
-   DioShopHelper.init();
+  DioShopHelper.init();
   await CacheHelper.init();
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-
   const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
     Widget widget;
-    if(CacheHelper.getData(key: 'token') != null){
+    if (CacheHelper.getData(key: 'token') != null) {
       widget = const ShopLayout();
-    }
-    else if(CacheHelper.getData(key: 'onBoarding') != null){
+    } else if (CacheHelper.getData(key: 'onBoarding') != null) {
       widget = ShopLoginScreen();
-    }
-    else{
+    } else {
       widget = const OnBoarding();
     }
     return MultiBlocProvider(
-      providers:[
-         BlocProvider(
-          create:(context)=>ShopCubit()..getHomeData()..getCategoryData()..getFavoriteData()..getProfileData() ,
+      providers: [
+        BlocProvider(
+          create: (context) => ShopCubit()
+            ..getHomeData()
+            ..getCategoryData()
+            ..getFavoriteData()
+            ..getProfileData(),
         ),
-      ] ,
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        home:   widget,
+        home: widget,
       ),
     );
-
   }
 }
