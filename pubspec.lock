@@ -199,6 +199,17 @@ packages:
       sha256: "3f87a60e8c63aecc975dda1ceedbc8f24de75f09e4856ea27daf8958f2f0ce05"
       url: "https://pub.dev"
     source: hosted
+<<<<<<< HEAD
+=======
+    version: "0.18.1"
+  leak_tracker:
+    dependency: transitive
+    description:
+      name: leak_tracker
+      sha256: "3f87a60e8c63aecc975dda1ceedbc8f24de75f09e4856ea27daf8958f2f0ce05"
+      url: "https://pub.dev"
+    source: hosted
+>>>>>>> 50251f7cef4023db7fa6e9272fd0ef5bd7a85cfd
     version: "10.0.5"
   leak_tracker_flutter_testing:
     dependency: transitive
