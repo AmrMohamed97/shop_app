@@ -14,129 +14,126 @@ import 'package:project_flutter/features/layout/presentation/manager/states.dart
 import 'package:project_flutter/features/login/data/model/shop_login_model.dart';
 import 'package:project_flutter/features/settings/settings_screen.dart';
 
-class ShopCubit extends Cubit<ShopStates>{
-  ShopCubit():super(ShopInitialStates());
-  static ShopCubit get(context)=>BlocProvider.of(context);
+class ShopCubit extends Cubit<ShopStates> {
+  ShopCubit() : super(ShopInitialStates());
+  static ShopCubit get(context) => BlocProvider.of(context);
 
-  int currentIndex=0;
-  List<Widget> bottomScreens=[
+  int currentIndex = 0;
+  List<Widget> bottomScreens = [
     const HomeScreen(),
     const CategoriesScreen(),
     const FavoritesScreen(),
     SettingsScreen(),
   ];
-  void changeBottomNav(int index){
-    currentIndex =index;
+  void changeBottomNav(int index) {
+    currentIndex = index;
     emit(ShopChangeBottomNavState());
   }
 
   HomeModel? homeModel;
-  Map favorite={};
-  void getHomeData()async{
+  Map favorite = {};
+  void getHomeData() async {
     emit(ShopLoadingHomeDataState());
     await DioShopHelper.getData(
       url: home,
       token: token,
       lang: 'en',
     ).then((value) {
-      homeModel=HomeModel.fromJson(value.data);
-      homeModel!.data!.products.forEach((element) {
-        favorite.addAll({
-          element.id:element.inFavorites
-        });
-      });
-       emit(ShopSuccessHomeDataState());
-    }).catchError((error){
-      emit(ShopErrorHomeDataState(error:error.toString()));
+      homeModel = HomeModel.fromJson(value.data);
+      for (var element in homeModel!.data!.products) {
+        favorite.addAll({element.id: element.inFavorites});
+      }
+      emit(ShopSuccessHomeDataState());
+    }).catchError((error) {
+      emit(ShopErrorHomeDataState(error: error.toString()));
     });
   }
 
   CategoriesModel? categoriesModel;
-  void  getCategoryData()async{
+  void getCategoryData() async {
     emit(ShopLoadingCategoriesState());
-    await DioShopHelper.getData(
-      url: 'categories',
-      lang: 'en'
-    ).then((value) {
+    await DioShopHelper.getData(url: 'categories', lang: 'en').then((value) {
       categoriesModel = CategoriesModel.fromJson(value.data);
-       emit(ShopSuccessCategoriesState());
-    }).catchError((error){
+      emit(ShopSuccessCategoriesState());
+    }).catchError((error) {
       emit(ShopErrorCategoriesState(error: error));
     });
   }
+
   ChangeFavoriteModel? changeFavorite;
-  void changeFavoriteData({required dynamic id,required String token,String lang='ar'})async{
-    favorite[id]= !(favorite[id]);
+  void changeFavoriteData(
+      {required dynamic id, required String token, String lang = 'ar'}) async {
+    favorite[id] = !(favorite[id]);
     emit(ShopLoadingChangeFavoritesState());
     await DioShopHelper.postData(
-      url:favorites ,
-      data: {
-        'product_id':id
-      },
+      url: favorites,
+      data: {'product_id': id},
       lang: lang,
       token: token,
     ).then((value) {
-      changeFavorite=ChangeFavoriteModel.fromJson(value.data);
-      if(!changeFavorite!.status!) {
-        favorite[id]= !favorite[id]!;
-      }
-      else{
+      changeFavorite = ChangeFavoriteModel.fromJson(value.data);
+      if (!changeFavorite!.status!) {
+        favorite[id] = !favorite[id]!;
+      } else {
         getFavoriteData();
       }
       emit(ShopSuccessChangeFavoritesState());
-    }).catchError((error){
-      favorite[id]= !(favorite[id]);
+    }).catchError((error) {
+      favorite[id] = !(favorite[id]);
       emit(ShopErrorChangeFavoritesState(error: error));
     });
   }
+
   GetFavoriteModel? favoriteModel;
-  void getFavoriteData()async{
+  void getFavoriteData() async {
     emit(ShopLoadingGetFavoritesState());
     await DioShopHelper.getData(
       url: favorites,
       lang: 'en',
       token: token,
     ).then((value) {
-      favoriteModel=GetFavoriteModel.fromJson(value.data);
-       emit(ShopSuccessGetFavoritesState());
-    }).catchError((error){
-       emit(ShopErrorGetFavoritesState(error: error));
+      favoriteModel = GetFavoriteModel.fromJson(value.data);
+      emit(ShopSuccessGetFavoritesState());
+    }).catchError((error) {
+      emit(ShopErrorGetFavoritesState(error: error));
     });
   }
+
   ShopLoginModel? profileData;
-  void getProfileData()async{
+  void getProfileData() async {
     emit(ShopLoadingProfileState());
     await DioShopHelper.getData(
-      url: profile ,
+      url: profile,
       lang: 'en',
       token: token,
     ).then((value) {
-      profileData =ShopLoginModel.fromJson(value.data);
-       emit(ShopSuccessGetProfileState());
-    }).catchError((error){
+      profileData = ShopLoginModel.fromJson(value.data);
+      emit(ShopSuccessGetProfileState());
+    }).catchError((error) {
       emit(ShopErrorGetProfileState(error: error));
     });
   }
+
   void updateUserData({
     required String name,
     required String email,
     required String phone,
-})async{
+  }) async {
     emit(ShopLoadingProfileUpdateState());
     await DioShopHelper.putData(
-       url: updateProfile,
-       data: {
-         'name':name,
-         'email':email,
-         'phone':phone,
-       },
+      url: updateProfile,
+      data: {
+        'name': name,
+        'email': email,
+        'phone': phone,
+      },
       token: token,
       lang: 'en',
-     ).then((value) {
-      profileData =ShopLoginModel.fromJson(value.data);
+    ).then((value) {
+      profileData = ShopLoginModel.fromJson(value.data);
       emit(ShopSuccessProfileUpdateState());
-    }).catchError((error){
+    }).catchError((error) {
       emit(ShopErrorProfileUpdateState(error: error));
     });
-}
+  }
 }
