@@ -1,7 +1,7 @@
- import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:project_flutter/core/utiles/functions/functions.dart';
-import 'package:project_flutter/core/widgets/CustomFormField.dart';
+import 'package:project_flutter/core/widgets/custom_form_field.dart';
 import 'package:project_flutter/features/search/cubit/search_cubit.dart';
 import 'package:project_flutter/features/search/cubit/search_state.dart';
 import 'package:project_flutter/features/search/presentation/pages/widgets/build_search_item.dart';
@@ -16,7 +16,7 @@ class SearchScreen extends StatelessWidget {
       child: BlocConsumer<SearchCubit, SearchStates>(
         listener: (context, state) {},
         builder: (context, state) {
-           return Scaffold(
+          return Scaffold(
             appBar: AppBar(),
             body: Padding(
               padding: const EdgeInsets.all(20),
@@ -33,16 +33,23 @@ class SearchScreen extends StatelessWidget {
                 ),
                 if (state is SearchLoadingState)
                   const LinearProgressIndicator(),
-                if(SearchCubit.get(context).searchModel !=null)
+                if (SearchCubit.get(context).searchModel != null)
                   Expanded(
                     child: ListView.separated(
                       itemBuilder: (context, index) => BuildSearchItem(
-                        model: SearchCubit.get(context).searchModel!.searchResult!.products[index],
+                        model: SearchCubit.get(context)
+                            .searchModel!
+                            .searchResult!
+                            .products[index],
                         oldPrice: false,
                       ),
                       separatorBuilder: (context, index) => mySeparator(),
-                      itemCount:SearchCubit.get(context).searchModel!.searchResult!.products.length,
-                      physics:const BouncingScrollPhysics(),
+                      itemCount: SearchCubit.get(context)
+                          .searchModel!
+                          .searchResult!
+                          .products
+                          .length,
+                      physics: const BouncingScrollPhysics(),
                     ),
                   ),
               ]),
@@ -52,5 +59,4 @@ class SearchScreen extends StatelessWidget {
       ),
     );
   }
-
 }

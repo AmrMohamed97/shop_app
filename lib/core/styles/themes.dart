@@ -20,15 +20,15 @@ ThemeData lightMode = ThemeData(
   ),
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(
     type: BottomNavigationBarType.fixed,
-    backgroundColor:Colors.white,
+    backgroundColor: Colors.white,
     selectedItemColor: Colors.indigo,
     unselectedItemColor: Colors.grey,
   ),
   floatingActionButtonTheme: const FloatingActionButtonThemeData(
     backgroundColor: Colors.indigo,
   ),
-  textTheme:const TextTheme(
-    bodyLarge:TextStyle(
+  textTheme: const TextTheme(
+    bodyLarge: TextStyle(
       fontWeight: FontWeight.w600,
       fontSize: 20,
       color: Colors.black,
@@ -64,7 +64,7 @@ ThemeData darkMode = ThemeData(
     unselectedItemColor: Colors.grey,
   ),
   textTheme: const TextTheme(
-    bodyLarge:TextStyle(
+    bodyLarge: TextStyle(
       fontWeight: FontWeight.w600,
       fontSize: 20,
       color: Colors.white,
