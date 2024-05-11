@@ -7,17 +7,16 @@ import 'package:project_flutter/features/layout/presentation/manager/cubit.dart'
 import 'package:project_flutter/features/layout/presentation/manager/states.dart';
 
 class SettingsScreen extends StatelessWidget {
-    SettingsScreen({super.key});
-    final dynamic nameController=TextEditingController();
-    final dynamic emailController=TextEditingController();
-    final dynamic phoneController=TextEditingController();
-  final formKey =GlobalKey<FormState>();
-   @override
+  SettingsScreen({super.key});
+  final dynamic nameController = TextEditingController();
+  final dynamic emailController = TextEditingController();
+  final dynamic phoneController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+  @override
   Widget build(BuildContext context) {
-     initFormField(context);
-    return BlocConsumer<ShopCubit,ShopStates>(
-      listener: (context,state){
-        if(state is ShopSuccessProfileUpdateState){
+    return BlocConsumer<ShopCubit, ShopStates>(
+      listener: (context, state) {
+        if (state is ShopSuccessProfileUpdateState) {
           showSnackBar(
             context: context,
             text: '${ShopCubit.get(context).profileData!.message}',
@@ -25,7 +24,8 @@ class SettingsScreen extends StatelessWidget {
           );
         }
       },
-      builder: (context,state){
+      builder: (context, state) {
+        initFormField(context);
         return Padding(
           padding: const EdgeInsets.all(20.0),
           child: Center(
@@ -34,23 +34,22 @@ class SettingsScreen extends StatelessWidget {
                 key: formKey,
                 child: Column(
                   children: [
-                    if(state is ShopLoadingProfileUpdateState)
+                    if (state is ShopLoadingProfileUpdateState)
                       const LinearProgressIndicator(),
                     const SizedBox(
                       height: 20,
                     ),
                     CustomFormField(
-                      label: 'name',
-                      controller: nameController,
-                      prefix: Icons.person,
-                      keyboardType: TextInputType.name,
-                      validator: (value){
-                        if(value.isEmpty){
-                          return 'this field is required';
-                        }
-                        return null;
-                      }
-                    ),
+                        label: 'name',
+                        controller: nameController,
+                        prefix: Icons.person,
+                        keyboardType: TextInputType.name,
+                        validator: (value) {
+                          if (value.isEmpty) {
+                            return 'this field is required';
+                          }
+                          return null;
+                        }),
                     const SizedBox(
                       height: 20,
                     ),
@@ -59,13 +58,12 @@ class SettingsScreen extends StatelessWidget {
                         controller: emailController,
                         prefix: Icons.email,
                         keyboardType: TextInputType.emailAddress,
-                        validator: (value){
-                          if(value.isEmpty){
+                        validator: (value) {
+                          if (value.isEmpty) {
                             return 'this field is required';
                           }
                           return null;
-                        }
-                    ),
+                        }),
                     const SizedBox(
                       height: 20,
                     ),
@@ -74,20 +72,19 @@ class SettingsScreen extends StatelessWidget {
                         controller: phoneController,
                         prefix: Icons.phone,
                         keyboardType: TextInputType.phone,
-                        validator: (value){
-                          if(value.isEmpty){
+                        validator: (value) {
+                          if (value.isEmpty) {
                             return 'this field is required';
                           }
                           return null;
-                        }
-                    ),
+                        }),
                     const SizedBox(
                       height: 40,
                     ),
                     CustomButton(
-                      text:'UPDATE',
-                      onPressed: (){
-                        if(formKey.currentState!.validate()) {
+                      text: 'UPDATE',
+                      onPressed: () {
+                        if (formKey.currentState!.validate()) {
                           ShopCubit.get(context).updateUserData(
                             name: nameController.text,
                             email: emailController.text,
@@ -101,8 +98,8 @@ class SettingsScreen extends StatelessWidget {
                       height: 20,
                     ),
                     CustomButton(
-                      text:'LOGOUT',
-                      onPressed: (){
+                      text: 'LOGOUT',
+                      onPressed: () {
                         signOut(context);
                       },
                       radius: 10,
@@ -116,9 +113,10 @@ class SettingsScreen extends StatelessWidget {
       },
     );
   }
-  void initFormField(context){
-    nameController.text=ShopCubit.get(context).profileData!.data!.name;
-    emailController.text=ShopCubit.get(context).profileData!.data!.email;
-    phoneController.text=ShopCubit.get(context).profileData!.data!.phone;
+
+  void initFormField(context) {
+    nameController.text = ShopCubit.get(context).profileData!.data!.name;
+    emailController.text = ShopCubit.get(context).profileData!.data!.email;
+    phoneController.text = ShopCubit.get(context).profileData!.data!.phone;
   }
 }
