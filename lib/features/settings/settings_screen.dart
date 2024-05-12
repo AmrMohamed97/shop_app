@@ -6,12 +6,28 @@ import 'package:project_flutter/core/widgets/custom_form_field.dart';
 import 'package:project_flutter/features/layout/presentation/manager/cubit.dart';
 import 'package:project_flutter/features/layout/presentation/manager/states.dart';
 
-class SettingsScreen extends StatelessWidget {
-  SettingsScreen({super.key});
-  final dynamic nameController = TextEditingController();
-  final dynamic emailController = TextEditingController();
-  final dynamic phoneController = TextEditingController();
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  TextEditingController nameController = TextEditingController();
+
+  TextEditingController emailController = TextEditingController();
+
+  TextEditingController phoneController = TextEditingController();
+
   final formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    initFormField(context);
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<ShopCubit, ShopStates>(
@@ -25,7 +41,6 @@ class SettingsScreen extends StatelessWidget {
         }
       },
       builder: (context, state) {
-        initFormField(context);
         return Padding(
           padding: const EdgeInsets.all(20.0),
           child: Center(
@@ -115,8 +130,10 @@ class SettingsScreen extends StatelessWidget {
   }
 
   void initFormField(context) {
-    nameController.text = ShopCubit.get(context).profileData!.data!.name;
-    emailController.text = ShopCubit.get(context).profileData!.data!.email;
-    phoneController.text = ShopCubit.get(context).profileData!.data!.phone;
+    nameController.text = ShopCubit.get(context).profileData!.data!.name ?? '';
+    emailController.text =
+        ShopCubit.get(context).profileData!.data!.email ?? '';
+    phoneController.text =
+        ShopCubit.get(context).profileData!.data!.phone ?? '';
   }
 }
